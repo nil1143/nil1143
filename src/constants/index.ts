@@ -130,17 +130,17 @@ export const projects: Project[] = [
       {
         title: "Advanced Job Search",
         description:
-          "Filter jobs by type, location, and salary with URL-based state persistence",
+          "Filter jobs by type and location, with filters kept in the URL",
       },
       {
         title: "Dual User Roles",
         description:
-          "Separate onboarding flows for job seekers and employers with role-based dashboards",
+          "Separate onboarding flows for job seekers and companies",
       },
       {
         title: "Stripe Payment Integration",
         description:
-          "Tiered pricing for job listings (7, 14, 30 days) with secure checkout flow",
+          "Tiered pricing for job listings (30, 60, 90 days) with secure checkout flow",
       },
       {
         title: "Job Management",
@@ -236,8 +236,8 @@ export const projects: Project[] = [
         color: "blue",
       },
       {
-        title: "UploadThing/Cloudinary for images",
-        description: "Optimized, scalable image handling",
+        title: "UploadThing for images",
+        description: "Event image uploads handled by UploadThing",
         color: "orange",
       },
     ],
@@ -292,7 +292,7 @@ export const projects: Project[] = [
       {
         title: "Theme Switcher",
         description:
-          "31 DaisyUI themes with localStorage persistence for personalized experience",
+          "32 DaisyUI themes with localStorage persistence for personalized experience",
       },
     ],
     highlights: [
@@ -361,11 +361,6 @@ export const projects: Project[] = [
         description:
           "Cohesive color palette, custom shadows, and typography scale for consistent branding",
       },
-      {
-        title: "Performance Optimized",
-        description:
-          "Fast load times with lazy loading, code splitting, and optimized image assets",
-      },
     ],
 
     // HIGHLIGHTS: How you built it (technical achievements)
@@ -382,19 +377,13 @@ export const projects: Project[] = [
           "Implemented CountUp with preserveValue prop to prevent counter resets during parent re-renders",
         color: "blue",
       },
-      {
-        title: "Web Vitals Achievement",
-        description:
-          "91+ performance and 100% accessibility Lighthouse scores through lazy loading and semantic HTML",
-        color: "orange",
-      },
     ],
   },
   {
     slug: "agency-app",
     name: "Agency App",
     description:
-      "Modern digital agency website built with React + Vite. Showcases services, portfolio, team members, and a contact form with Web3Forms — optimized for performance, smooth animations, and responsive design.",
+      "Modern digital agency website built with React + Vite. Showcases services, portfolio, team members, and a contact form with Web3Forms. Includes scroll animations, a dark mode and a responsive layout.",
     technologies: [
       technologies.react,
       technologies.vite,
@@ -455,12 +444,6 @@ export const projects: Project[] = [
         description:
           "Seamless Web3Forms integration with toast notifications for success/error states, avoiding the need for a custom backend.",
         color: "blue",
-      },
-      {
-        title: "Performance & Build Optimizations",
-        description:
-          "Vite bundling, viewport-aware animation triggers, and React 19 optimizations to reduce render work and improve Lighthouse scores.",
-        color: "purple",
       },
     ],
   },
