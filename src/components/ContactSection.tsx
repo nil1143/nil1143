@@ -81,7 +81,7 @@ export default function ContactSection() {
       }
 
       toast.success("Message sent successfully!", {
-        description: "Tom will get back to you as soon as possible.",
+        description: "I'll get back to you as soon as possible.",
       });
 
       form.reset();
@@ -270,7 +270,7 @@ export default function ContactSection() {
               <p>
                 You can also reach me directly at{" "}
                 <a
-                  href="mailto:your.email@example.com"
+                  href="mailto:tnil1143@gmail.com"
                   className="text-primary hover:underline"
                 >
                   tnil1143@gmail.com

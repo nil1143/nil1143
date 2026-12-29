@@ -14,9 +14,21 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
+const title = "Tomasz Nilipiuk – Full-stack developer";
+const description =
+  "Portfolio of Tomasz Nilipiuk, a full-stack developer working with React, Next.js and TypeScript.";
+
 export const metadata: Metadata = {
-  title: "Portfolio - Tom",
-  description: "Portfolio built by nil1143",
+  metadataBase: new URL("https://jade-moonbeam-cd3195.netlify.app"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "Tomasz Nilipiuk",
+    locale: "en_IE",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

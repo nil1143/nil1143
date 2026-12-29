@@ -78,7 +78,7 @@ const AppSidebar = () => {
                 height={24}
                 className="w-auto h-auto shrink-0"
               />
-              <span className="ml-2">Tom&apos;s Portfolio</span>
+              <span className="ml-2">Tomasz Nilipiuk</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -245,7 +245,7 @@ const AppSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <p className="text-sm text-center text-muted-foreground mb-1">
-              © 2025 Built by <span className="font-semibold">nil1143</span>
+              © <span className="font-semibold">Tomasz Nilipiuk</span>
             </p>
           </SidebarMenuItem>
         </SidebarMenu>
