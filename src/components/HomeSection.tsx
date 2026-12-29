@@ -77,7 +77,7 @@ const HomeSection = () => {
 
           <div className="flex flex-col w-auto gap-4 p-2">
             <p className="lg:text-[56px] text-[30px] font-light tracking-wider">
-              Hi, I&apos;m <span className="text-[#915eff]">Tom</span>
+              Hi, I&apos;m <span className="text-[#915eff]">Tomasz</span>
             </p>
             <p className="mt-2 text-[12px] sm:text-[17px] max-w-3xl leading-[30px]">
               Front-end developer with hands-on experience building and

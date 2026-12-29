@@ -25,20 +25,20 @@ export const technologies = {
   javascript: { icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
   typescript: { icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
   react: { icon: SiReact, name: "React", color: "#61DAFB" },
-  nextjs: { icon: SiNextdotjs, name: "Next.js", color: "#000000" },
+  nextjs: { icon: SiNextdotjs, name: "Next.js", color: "currentColor" },
   nodejs: { icon: SiNodedotjs, name: "Node.js", color: "#339933" },
   tailwind: { icon: SiTailwindcss, name: "Tailwind CSS", color: "#06B6D4" },
   mongodb: { icon: SiMongodb, name: "MongoDB", color: "#47A248" },
-  prisma: { icon: SiPrisma, name: "Prisma", color: "#23282f" },
+  prisma: { icon: SiPrisma, name: "Prisma", color: "currentColor" },
   stripe: { icon: SiStripe, name: "Stripe", color: "#635BFF" },
-  express: { icon: SiExpress, name: "Express", color: "#000000" },
+  express: { icon: SiExpress, name: "Express", color: "currentColor" },
   vite: { icon: SiVite, name: "Vite", color: "#646CFF" },
   html5: { icon: SiHtml5, name: "HTML5", color: "#E34F26" },
   git: { icon: SiGit, name: "Git", color: "#F05032" },
   postgresql: { icon: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
   vscode: { icon: BiLogoVisualStudio, name: "VS Code", color: "#007ACC" },
-  shadcn: { icon: SiShadcnui, name: "shadcn/ui", color: "#000000" },
-  vercel: { icon: SiVercel, name: "Vercel", color: "#000000" },
+  shadcn: { icon: SiShadcnui, name: "shadcn/ui", color: "currentColor" },
+  vercel: { icon: SiVercel, name: "Vercel", color: "currentColor" },
   netlify: { icon: SiNetlify, name: "Netlify", color: "#00C7B7" },
 };
 
@@ -48,18 +48,16 @@ import type { Project } from "@/types/project";
 export const experiences: Experience[] = [
   {
     title: "Independent Developer",
-    company_name: "Side Projects & Open-Source Contributions",
+    company_name: "Side Projects",
     icon: "/shangri-la.webp",
     iconBg: "#383E56",
     date: "Apr 2023 -  Present",
     points: [
-      "Built and shipped multiple production-grade full-stack applications used by real users (live demos + source code publicly available).",
-      "Deployed projects to Vercel, Netlify and Render with custom domains, CI/CD, analytics, and performance monitoring.",
-      "Designed and open-sourced reusable component libraries and mini design systems (shadcn/ui-based) used in all projects for consistency and speed.",
-      "Regularly optimize for Core Web Vitals and accessibility (WCAG 2.1 AA compliant).",
-      "Streamify App – Language-learning chat app. Features include real-time video chat, friend requests, live theming, responsive UI across devices, and end-to-end encrypted messaging.",
+      "Built and deployed full-stack and frontend applications, with live demos and public source code.",
+      "Deployed projects to Vercel, Netlify and Render.",
+      "Streamify App – Language-learning chat app. Features include real-time messaging, video calls, friend requests, theming and a responsive UI.",
       "Evently App – Full-stack event platform. Implemented authentication, CRUD event management, ticket checkout and user dashboard.",
-      "Job Search Platform – MERN stack job board with secure authentication, job filtering and responsive design.",
+      "Job Search Platform – Job board built with Next.js, Prisma and PostgreSQL, with OAuth sign-in, job filtering and paid listings.",
     ],
   },
   {
@@ -110,7 +108,7 @@ export const projects: Project[] = [
     slug: "job-search",
     name: "JobSearch App",
     description:
-      "MERN application built with Next.js and TypeScript. Connects job seekers and employers with features for listings, profiles and secure workflows — hosted on Vercel.",
+      "Job board built with Next.js, TypeScript, Prisma and PostgreSQL. Employers post paid listings, and job seekers search, filter and save them.",
     technologies: [
       technologies.typescript,
       technologies.nextjs,
@@ -152,14 +150,14 @@ export const projects: Project[] = [
       {
         title: "Saved Jobs",
         description:
-          "Bookmark favorite listings with instant UI updates and persistence",
+          "Bookmark listings and find them later in one place",
       },
     ],
     highlights: [
       {
         title: "Next.js 15 Server Actions",
         description:
-          "Type-safe server mutations with Zod validation and optimistic UI updates",
+          "Server mutations with Zod validation",
         color: "blue",
       },
       {
@@ -180,7 +178,7 @@ export const projects: Project[] = [
     slug: "evently",
     name: "Evently",
     description:
-      "Evently is a full-stack event management application built using the MERN stack and Next.js framework.",
+      "Full-stack event management application built with Next.js, TypeScript and MongoDB. Users create events and buy tickets through Stripe.",
     technologies: [
       technologies.typescript,
       technologies.nextjs,
@@ -248,7 +246,7 @@ export const projects: Project[] = [
     slug: "streamify",
     name: "Streamify Chat App",
     description:
-      "MERN stack React app with a production-ready backend. Frontend focuses on discovering friend-request flow, real-time chat, theming, and responsive UI.",
+      "Language-exchange chat app built on the MERN stack. Users find partners, send friend requests, chat in real time and start video calls.",
     technologies: [
       technologies.javascript,
       technologies.react,
@@ -322,7 +320,7 @@ export const projects: Project[] = [
     slug: "nilai",
     name: "nilAI",
     description:
-      "Single-page application showcasing a fictional AI video editing platform. Implements production-ready UI patterns including interactive pricing, smooth scroll navigation, and custom Tailwind design system with 91+ Lighthouse performance.",
+      "Single-page application showcasing a fictional AI video editing platform. Includes interactive pricing, smooth scroll navigation and a custom Tailwind design system.",
     technologies: [
       technologies.react,
       technologies.tailwind,
