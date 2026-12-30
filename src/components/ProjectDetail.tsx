@@ -17,8 +17,6 @@ import {
   AlertCircle,
   ArrowLeft,
 } from "lucide-react";
-import { DotPattern } from "@/components/ui/dot-pattern";
-import { cn } from "@/lib/utils";
 import { ImageCarousel } from "./ImageCarousel";
 
 
@@ -30,17 +28,10 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
   const projectImages = project.images || [project.image];
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <DotPattern
-        className={cn(
-          "[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]",
-          "dark:opacity-30 opacity-20"
-        )}
-      />
-
       <div className="container mx-auto py-8 px-4 md:px-12 relative z-10">
         {/* Back Button */}
         <div className="max-w-7xl mx-auto mb-6">
-          <Button asChild variant="ghost" size="sm" className="hover:bg-accent/70 hover:dark:bg-secondary/70 hover:dark:text-white">
+          <Button asChild variant="ghost" size="sm">
             <Link href="/projects" className="gap-2">
               <ArrowLeft className="w-4 h-4" />
               Back to Projects
@@ -73,7 +64,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
                     Live Demo
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="default" className="hover:dark:text-white">
+                <Button asChild variant="outline" size="default">
                   <Link
                     href={project.source_code_link}
                     target="_blank"
@@ -110,7 +101,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
             {/* Left Column - Features & Highlights (2/3) */}
             <div className="lg:col-span-2 space-y-6">
               {/* Key Features */}
-              <Card className="bg-gradient-to-br from-background via-background to-accent/5">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-xl">Key Features</CardTitle>
                   <CardDescription>
@@ -135,7 +126,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               </Card>
 
               {/* Development Highlights */}
-              <Card className="bg-gradient-to-br from-background via-background to-accent/5">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-xl">Development Highlights</CardTitle>
                   <CardDescription>
@@ -194,7 +185,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
             {/* Right Column - Sidebar (1/3) */}
             <div className="lg:col-span-1 space-y-6 md:space-y-16">
               {/* Technologies */}
-              <Card className="bg-gradient-to-br from-background via-background to-accent/5">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">Tech Stack</CardTitle>
                   <CardDescription className="text-xs">
@@ -208,7 +199,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
                       return (
                         <div
                           key={index}
-                          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-br from-secondary/30 to-accent/10 dark:from-accent/20 dark:to-accent/5 border border-border/50 hover:from-accent/50 hover:to-accent/20 hover:dark:from-accent/50 hover:dark:to-accent/20 transition-all duration-200"
+                          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted border border-border/50"
                           title={tech.name}
                         >
                           <TechIcon
@@ -224,7 +215,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               </Card>
 
               {/* Project Info */}
-              <Card className="bg-gradient-to-br from-background via-background to-accent/5">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">Project Info</CardTitle>
                 </CardHeader>
@@ -285,7 +276,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
 
           {/* Back to Projects */}
           <div className="mt-10 text-center pb-8">
-            <Button asChild variant="outline" size="default" className="hover:bg-accent/70 hover:dark:text-white">
+            <Button asChild variant="outline" size="default">
               <Link href="/projects" className="gap-2">
                 <ArrowLeft className="w-4 h-4" />
                 Back to All Projects

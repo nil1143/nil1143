@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import "react-vertical-timeline-component/style.min.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import AppSidebar from "@/components/AppSidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 
 const poppins = Poppins({
@@ -47,15 +45,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SidebarProvider defaultOpen>
-          <AppSidebar />
-          <main className="w-full">
+          <div className="flex min-h-screen flex-col">
             <Navbar />
-          <div className="">
-          {children}
+            <main className="flex-1">{children}</main>
+            <Footer />
           </div>
-          </main>
-          </SidebarProvider>
           <Toaster />
         </ThemeProvider>
       </body>

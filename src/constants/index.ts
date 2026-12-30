@@ -45,13 +45,45 @@ export const technologies = {
 import type { Experience } from "@/types/experience";
 import type { Project } from "@/types/project";
 
+export const skills = [
+  {
+    group: "Frontend",
+    items: [
+      technologies.react,
+      technologies.javascript,
+      technologies.nextjs,
+      technologies.typescript,
+      technologies.vite,
+      technologies.tailwind,
+      technologies.shadcn,
+    ],
+  },
+  {
+    group: "Backend",
+    items: [
+      technologies.nodejs,
+      technologies.express,
+      technologies.mongodb,
+      technologies.postgresql,
+      technologies.prisma,
+    ],
+  },
+  {
+    group: "Tools & platforms",
+    items: [
+      technologies.vscode,
+      technologies.git,
+      technologies.stripe,
+      technologies.vercel,
+      technologies.netlify,
+    ],
+  },
+];
+
 export const experiences: Experience[] = [
   {
     title: "Independent Developer",
     company_name: "Side Projects",
-    icon: "/shangri-la.webp",
-    iconBg: "#383E56",
-    date: "Apr 2023 -  Present",
     points: [
       "Built and deployed full-stack and frontend applications, with live demos and public source code.",
       "Deployed projects to Vercel, Netlify and Render.",
@@ -61,11 +93,8 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    title: "Customer service assistance / Remote",
+    title: "Customer Service Assistant, remote",
     company_name: "Viagogo",
-    icon: "/viagogo.webp",
-    iconBg: "#383E56",
-    date: "Sep 2022 - Jun 2023",
     points: [
       "Assisted customers with event and ticket management via phone and email, resolving inquiries efficiently.",
       "Handled troubleshooting, refunds, and escalations following company procedures to achieve timely resolutions.",
@@ -74,26 +103,9 @@ export const experiences: Experience[] = [
       "Maintained accurate case records and prioritised escalations to improve customer satisfaction.",
     ],
   },
-  // {
-  //   title: "Self‑directed / Limerick College",
-  //   company_name: "Start Coding Journey",
-  //   icon: "/1826.webp",
-  //   iconBg: "#E6DEDD",
-  //   date: "Dec 2021 - current",
-  //   points: [
-  //     "Completed Web Authoring QQI Level 5 (Limerick College) — learned practical HTML, CSS and JavaScript fundamentals.",
-  //     "Continued as a self‑taught developer, mastering responsive design and modern CSS like Tailwind to build polished UIs.",
-  //     "Adopted React and built single‑page apps, handling client‑side state and integrating REST APIs.",
-  //     "Progressed to full‑stack projects (Next.js / Node / MongoDB), deployed apps and maintained detailed READMEs.",
-  //     "Document and iterate on projects based on feedback — skills transferable to collaborative Agile teams.",
-  //   ],
-  // },
   {
-    title: "Kitchen supervisor / Full Time",
+    title: "Kitchen Supervisor",
     company_name: "Adare Manor Hotel",
-    icon: "/adare-manor.webp",
-    iconBg: "#E6DEDD",
-    date: "Aug 2019 - Jun 2022",
     points: [
       "Supported daily kitchen operations and maintained service quality during peak periods.",
       "Coordinated with a team to prioritise and delegate tasks, demonstrating teamwork and time‑management transferable to Agile workflows.",
