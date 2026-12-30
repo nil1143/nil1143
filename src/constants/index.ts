@@ -6,6 +6,7 @@ import {
   SiTailwindcss,
   SiMongodb,
   SiPrisma,
+  SiDrizzle,
   SiStripe,
   SiExpress,
   SiHtml5,
@@ -30,6 +31,7 @@ export const technologies = {
   tailwind: { icon: SiTailwindcss, name: "Tailwind CSS", color: "#06B6D4" },
   mongodb: { icon: SiMongodb, name: "MongoDB", color: "#47A248" },
   prisma: { icon: SiPrisma, name: "Prisma", color: "currentColor" },
+  drizzle: { icon: SiDrizzle, name: "Drizzle ORM", color: "currentColor" },
   stripe: { icon: SiStripe, name: "Stripe", color: "#635BFF" },
   express: { icon: SiExpress, name: "Express", color: "currentColor" },
   vite: { icon: SiVite, name: "Vite", color: "#646CFF" },
@@ -107,15 +109,171 @@ export const experiences: Experience[] = [
     title: "Kitchen Supervisor",
     company_name: "Adare Manor Hotel",
     points: [
-      "Supported daily kitchen operations and maintained service quality during peak periods.",
-      "Coordinated with a team to prioritise and delegate tasks, demonstrating teamwork and time‑management transferable to Agile workflows.",
-      "Adapted quickly to changing priorities under pressure to maintain throughput and service levels.",
-      "Followed procedures and kept accurate records, showing attention to detail and reliability.",
+      "Coordinated a kitchen team and delegated tasks during busy periods.",
     ],
   },
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "nil-dental",
+    name: "Nil Dental Studio",
+    description:
+      "Booking site for a fictional dental clinic, in English and Polish. Signed-in patients pick a free time and pay for the visit through Stripe Checkout in test mode.",
+    technologies: [
+      technologies.typescript,
+      technologies.nextjs,
+      technologies.postgresql,
+      technologies.drizzle,
+      technologies.stripe,
+      technologies.tailwind,
+    ],
+    image: "/screenshoots/nil-dental-home.webp",
+    images: [
+      "/screenshoots/nil-dental-home.webp",
+      "/screenshoots/nil-dental-services.webp",
+      "/screenshoots/nil-dental-service.webp",
+      "/screenshoots/nil-dental-home-pl.webp",
+    ],
+    source_code_link: "https://github.com/nil1143/nil-dental-studio",
+    category: "full-stack",
+    featured: true,
+    aiAssisted: true,
+    decisions: [
+      {
+        title: "No double bookings",
+        problem:
+          "Two patients can pick the same time at the same moment, and a check in application code can miss that.",
+        decision:
+          "PostgreSQL enforces the rule. An EXCLUDE constraint rejects any pending or confirmed appointment that overlaps another one.",
+        result:
+          "Only one of the two bookings is saved. The other patient is asked to choose another time.",
+      },
+      {
+        title: "Clinic time and clock changes",
+        problem:
+          "Opening hours are in local clinic time, appointments are stored as exact instants, and the difference between them changes twice a year.",
+        decision:
+          "One module does every conversion in the Europe/Warsaw time zone, whatever time zone the server or browser uses.",
+        result:
+          "Unit tests cover both clock-change days, including the hour that is skipped and the hour that happens twice.",
+      },
+      {
+        title: "Two paths that confirm one payment",
+        problem:
+          "The Stripe webhook and the patient's return to the site can arrive in any order, and the patient may never come back.",
+        decision:
+          "Both call the same function. It reads the payment from Stripe again and confirms the visit only if it is still pending.",
+        result:
+          "A visit is confirmed once. If a payment arrives after someone else has taken the time, the code refunds it.",
+      },
+      {
+        title: "Two complete languages",
+        problem:
+          "Translations drift apart when text is added in one language and forgotten in the other.",
+        decision:
+          "Each language has its own URLs and a full dictionary, with no silent fallback for interface text.",
+        result:
+          "A key missing in Polish fails the build, and a test catches extra keys and mismatched placeholders.",
+      },
+    ],
+    features: [
+      {
+        title: "Services and prices",
+        description: "Each service has its own page with a duration and a price",
+      },
+      {
+        title: "Booking",
+        description:
+          "Free times for the next 14 days, based on opening hours and existing visits",
+      },
+      {
+        title: "Patient account",
+        description:
+          "Email and password sign-in with Better Auth, plus a list of upcoming and past visits",
+      },
+      {
+        title: "Language switch",
+        description: "Opens the same page in the other language",
+      },
+    ],
+  },
+  {
+    slug: "atelier",
+    name: "Atelier Store",
+    description:
+      "Fashion storefront with search, a shopping bag, Stripe Checkout in test mode, and an admin area for products, categories and orders.",
+    technologies: [
+      technologies.typescript,
+      technologies.nextjs,
+      technologies.postgresql,
+      technologies.drizzle,
+      technologies.stripe,
+      technologies.tailwind,
+    ],
+    image: "/screenshoots/atelier-home.webp",
+    images: [
+      "/screenshoots/atelier-home.webp",
+      "/screenshoots/atelier-category.webp",
+      "/screenshoots/atelier-bag.webp",
+      "/screenshoots/atelier-admin-products.webp",
+    ],
+    source_code_link: "https://github.com/nil1143/atelier-store",
+    live_link: "https://atelier-store-red.vercel.app",
+    category: "full-stack",
+    featured: true,
+    aiAssisted: true,
+    decisions: [
+      {
+        title: "Stock goes down once per order",
+        problem:
+          "The Stripe webhook and the buyer's return page can both report the same payment, so stock could be reduced twice.",
+        decision:
+          "One database transaction marks the order as paid and reduces stock. Only the first caller finds the order still pending.",
+        result:
+          "Repeated or simultaneous reports of the same payment change nothing.",
+      },
+      {
+        title: "Fast pages, current prices",
+        problem:
+          "Shop pages are cached for speed, so a price on the page can be a few minutes old.",
+        decision:
+          "Checkout reads prices and stock directly from the database, never from the cache or the browser.",
+        result:
+          "The order uses the current price. If an item is no longer available in that quantity, the buyer sees the updated bag before paying.",
+      },
+      {
+        title: "Admin works on live data",
+        problem:
+          "An admin who sees an old stock number could save it over a recent sale.",
+        decision:
+          "Admin pages skip the cache, and every save refreshes the cached shop pages. Each admin page and action checks the user's role on the server.",
+        result:
+          "Admins open current numbers and shoppers see the change on their next request. If a sale and a stock edit happen at the same moment, the last write wins.",
+      },
+    ],
+    features: [
+      {
+        title: "Catalogue and search",
+        description:
+          "Collections by department and type, product pages with a gallery, and product search",
+      },
+      {
+        title: "Bag and checkout",
+        description:
+          "Shopping bag and Stripe Checkout, with an order confirmation page",
+      },
+      {
+        title: "Customer account",
+        description:
+          "Email and password sign-in with Better Auth, plus order history",
+      },
+      {
+        title: "Admin area",
+        description: "Add and edit products and categories, update stock, view orders",
+      },
+    ],
+  },
   {
     slug: "job-search",
     name: "JobSearch App",
@@ -138,6 +296,7 @@ export const projects: Project[] = [
     source_code_link: "https://github.com/nil1143/job-search",
     live_link: "https://job-search-roan.vercel.app",
     category: "full-stack",
+    aiAssisted: false,
     features: [
       {
         title: "Advanced Job Search",
@@ -170,19 +329,16 @@ export const projects: Project[] = [
         title: "Next.js 15 Server Actions",
         description:
           "Server mutations with Zod validation",
-        color: "blue",
       },
       {
         title: "URL-Based State Management",
         description:
           "Search filters persist via URL params with seamless client-side navigation",
-        color: "purple",
       },
       {
         title: "OAuth Authentication",
         description:
           "NextAuth.js integration with GitHub/Google providers and protected routes",
-        color: "orange",
       },
     ],
   },
@@ -210,6 +366,7 @@ export const projects: Project[] = [
     source_code_link: "https://github.com/nil1143/event-mern",
     live_link: "https://event-mern-nine.vercel.app/",
     category: "full-stack",
+    aiAssisted: false,
     features: [
       {
         title: "Clerk Authentication",
@@ -240,17 +397,14 @@ export const projects: Project[] = [
         title: "Next.js Server Actions",
         description:
           "Server-side, type-safe mutations and simplified API surface",
-        color: "purple",
       },
       {
         title: "TypeScript-first codebase",
         description: "Full typing for safety and better DX",
-        color: "blue",
       },
       {
         title: "UploadThing for images",
         description: "Event image uploads handled by UploadThing",
-        color: "orange",
       },
     ],
   },
@@ -268,7 +422,7 @@ export const projects: Project[] = [
       technologies.mongodb,
       technologies.tailwind,
     ],
-    image: "/project-chat.png",
+    image: "/screenshoots/streamify-dashboard.png",
     images: [
       "/screenshoots/streamify-dashboard.png",
       "/screenshoots/streamify-onboarding.png",
@@ -279,7 +433,10 @@ export const projects: Project[] = [
     ],
     source_code_link: "https://github.com/nil1143/streamify",
     live_link: "https://streamify-bmad.onrender.com",
+    demo_note:
+      "The demo runs on free hosting, so the first load can take about 30 seconds.",
     category: "full-stack",
+    aiAssisted: false,
     features: [
       {
         title: "Real-time Messaging",
@@ -312,19 +469,16 @@ export const projects: Project[] = [
         title: "React Query Integration",
         description:
           "Efficient server state management with caching and automatic refetching for smooth UX",
-        color: "blue",
       },
       {
         title: "Responsive Design",
         description:
           "Mobile-first approach with Tailwind CSS and conditional sidebar rendering for all screen sizes",
-        color: "purple",
       },
       {
         title: "Authentication Flow",
         description:
           "Secure JWT-based auth with HTTP-only cookies and protected routes using custom hooks",
-        color: "orange",
       },
     ],
   },
@@ -350,6 +504,7 @@ export const projects: Project[] = [
     source_code_link: "https://github.com/nil1143/saas_landing_stripe",
     live_link: "https://saas-landing-pi.vercel.app/",
     category: "frontend",
+    aiAssisted: false,
 
     // FEATURES: What the project has (user-facing)
     features: [
@@ -381,13 +536,11 @@ export const projects: Project[] = [
         title: "Tailwind CSS Mastery",
         description:
           "Extended framework with 9 custom gradients, shadow utilities, and pseudo-element patterns via index.css",
-        color: "purple",
       },
       {
         title: "React State Optimization",
         description:
           "Implemented CountUp with preserveValue prop to prevent counter resets during parent re-renders",
-        color: "blue",
       },
     ],
   },
@@ -411,6 +564,7 @@ export const projects: Project[] = [
     source_code_link: "https://github.com/nil1143/agency-app",
     live_link: "https://calm-sopapillas-ca278b.netlify.app/",
     category: "frontend",
+    aiAssisted: false,
     features: [
       {
         title: "Theme Toggle System",
@@ -443,29 +597,24 @@ export const projects: Project[] = [
         title: "Theme Persistence & System Preference",
         description:
           "Unified theme management using localStorage and prefers-color-scheme detection with dynamic class toggling for Tailwind dark mode.",
-        color: "purple",
       },
       {
         title: "Interactive Gradient Implementation",
         description:
           "Mouse-relative gradient overlay using getBoundingClientRect(), blur filters and mix-blend-lighten for a polished, performant effect.",
-        color: "orange",
       },
       {
         title: "Serverless Form Integration",
         description:
           "Seamless Web3Forms integration with toast notifications for success/error states, avoiding the need for a custom backend.",
-        color: "blue",
       },
     ],
   },
 ];
 
-// Helper functions
+export const featuredProjects = projects.filter((project) => project.featured);
+export const otherProjects = projects.filter((project) => !project.featured);
+
 export const getProjectBySlug = (slug: string) => {
   return projects.find((project) => project.slug === slug);
-};
-
-export const getProjectsByCategory = (category: Project["category"]) => {
-  return projects.filter((project) => project.category === category);
 };

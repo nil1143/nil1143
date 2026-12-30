@@ -3,12 +3,9 @@ import Link from "next/link";
 import { ArrowRight, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects } from "@/constants";
+import { AiBadge } from "@/components/AiBadge";
+import { featuredProjects, otherProjects } from "@/constants";
 import { site } from "@/constants/site";
-
-// The order in constants/index.ts decides what is featured.
-const featured = projects.slice(0, 2);
-const moreProjects = projects.slice(2);
 
 export default function Home() {
   return (
@@ -28,11 +25,6 @@ export default function Home() {
               Projects
               <ArrowRight />
             </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href={site.cv} target="_blank" rel="noopener noreferrer">
-              CV
-            </a>
           </Button>
           <Button asChild size="lg" variant="ghost">
             <a href={site.github} target="_blank" rel="noopener noreferrer">
@@ -54,12 +46,12 @@ export default function Home() {
           Featured projects
         </h2>
         <div className="mt-8 space-y-14">
-          {featured.map((project, index) => (
+          {featuredProjects.map((project, index) => (
             <article
               key={project.slug}
               className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10"
             >
-              <div className="relative aspect-video overflow-hidden rounded-lg border bg-muted lg:col-span-3">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border bg-muted lg:col-span-3">
                 <Image
                   src={project.image}
                   alt={`${project.name} screenshot`}
@@ -70,7 +62,8 @@ export default function Home() {
                 />
               </div>
               <div className="lg:col-span-2">
-                <h3 className="text-xl font-semibold">{project.name}</h3>
+                <AiBadge aiAssisted={project.aiAssisted} />
+                <h3 className="mt-3 text-xl font-semibold">{project.name}</h3>
                 <p className="mt-3 text-muted-foreground">
                   {project.description}
                 </p>
@@ -88,12 +81,12 @@ export default function Home() {
                   </Button>
                   <Button asChild variant="outline">
                     <a
-                      href={project.live_link}
+                      href={project.live_link ?? project.source_code_link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.name}: live demo`}
+                      aria-label={`${project.name}: ${project.live_link ? "live demo" : "source code"}`}
                     >
-                      Live demo
+                      {project.live_link ? "Live demo" : "Source code"}
                     </a>
                   </Button>
                 </div>
@@ -108,7 +101,7 @@ export default function Home() {
           More projects
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {moreProjects.map((project) => (
+          {otherProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
