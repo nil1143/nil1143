@@ -8,7 +8,6 @@ export const navLinks = [
 
 export const site = {
   name: "Tomasz Nilipiuk",
-  cv: "/resume.pdf",
   email: "tnil1143@gmail.com",
   github: "https://github.com/nil1143",
   linkedin: "https://www.linkedin.com/in/tomasz-nilipiuk-b5b88a239/",

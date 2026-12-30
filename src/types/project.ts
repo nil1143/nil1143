@@ -11,10 +11,11 @@ export interface Feature {
   description: string;
 }
 
-export interface Highlight {
+export interface Decision {
   title: string;
-  description: string;
-  color: "orange" | "blue" | "purple" | "green" | "red";
+  problem: string;
+  decision: string;
+  result: string;
 }
 
 export interface Project {
@@ -25,8 +26,12 @@ export interface Project {
   image: string;
   images?: string[];
   source_code_link: string;
-  live_link: string;
-  category: "full-stack" | "frontend" | "games";
+  live_link?: string;
+  demo_note?: string;
+  category: "full-stack" | "frontend";
+  featured?: boolean;
+  aiAssisted: boolean;
+  decisions?: Decision[];
   features: Feature[];
-  highlights: Highlight[];
+  highlights?: Feature[];
 }

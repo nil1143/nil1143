@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Project } from "@/types/project";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { AiBadge } from "@/components/AiBadge";
+import { ExternalLink, ArrowRight, Github } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
@@ -13,24 +14,25 @@ interface ProjectCardProps {
 export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => {
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group flex flex-col h-full border-border/50">
-      {/* Mouse-only shortcut: the "View Details" button below is the accessible link */}
+      {/* Mouse-only shortcut: the "View details" button below is the accessible link */}
       <Link href={`/projects/${project.slug}`} tabIndex={-1} aria-hidden>
-        <div className="relative rounded-2xl mx-4 mt-4 h-48 overflow-hidden bg-muted">
+        <div className="relative rounded-lg mx-4 aspect-[16/10] overflow-hidden border bg-muted">
           <Image
             src={project.image}
-            alt={project.name}
+            alt=""
             fill
             quality={95} // Higher quality for screenshots
             priority={priority}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" // Responsive sizes
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
           />
         </div>
       </Link>
       
       <CardHeader className="flex-grow content-start">
-        <CardTitle>
-          <h3 className="line-clamp-1">{project.name}</h3>
+        <AiBadge aiAssisted={project.aiAssisted} />
+        <CardTitle className="mt-2">
+          <h3>{project.name}</h3>
         </CardTitle>
         <CardDescription className="line-clamp-none">
           {project.description}
@@ -47,7 +49,8 @@ export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => 
                 className="p-2 rounded-full bg-muted border border-border/50"
                 title={tech.name}
               >
-                <TechIcon className="w-5 h-5" style={{ color: tech.color }} />
+                <TechIcon className="w-5 h-5" style={{ color: tech.color }} aria-hidden />
+                <span className="sr-only">{tech.name}</span>
               </div>
             );
           })}
@@ -62,21 +65,21 @@ export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => 
             className="flex items-center gap-2"
             aria-label={`${project.name}: view details`}
           >
-            View Details
+            View details
             <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
           </Link>
         </Button>
         
-        {/* Secondary CTA - Live Demo (external link) */}
+        {/* Secondary CTA - demo, or the source code when there is no demo */}
         <Button asChild variant="outline" size="sm" className="flex-1">
           <Link
-            href={project.live_link}
+            href={project.live_link ?? project.source_code_link}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${project.name}: demo`}
+            aria-label={`${project.name}: ${project.live_link ? "live demo" : "source code"}`}
           >
-            <ExternalLink className="w-4 h-4 mr-2" />
-            Demo
+            {project.live_link ? <ExternalLink /> : <Github />}
+            {project.live_link ? "Live demo" : "Source code"}
           </Link>
         </Button>
       </CardFooter>

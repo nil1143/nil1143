@@ -8,12 +8,6 @@
   </a> 
 </h3>
 
-<p align="center">
-  <a href="https://jade-moonbeam-cd3195.netlify.app/resume">
-    <img src="https://img.shields.io/badge/📄_Resume-Download-red?style=for-the-badge" alt="Download Resume" />
-  </a>
-</p>
-
 <h2 align="center">About Me</h2>
 
 <h4 align="center">

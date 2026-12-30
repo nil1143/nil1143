@@ -16,7 +16,9 @@ const nextConfig = {
     return [
       { source: '/experience', destination: '/about', permanent: true },
       { source: '/home', destination: '/', permanent: true },
-      { source: '/resume', destination: '/resume.pdf', permanent: true },
+      // Temporary: the CV is hidden until a new version is ready. Browsers may have cached /resume -> /resume.pdf.
+      { source: '/resume', destination: '/about', permanent: false },
+      { source: '/resume.pdf', destination: '/about', permanent: false },
     ];
   },
   eslint: {

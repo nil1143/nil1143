@@ -20,59 +20,60 @@ interface ImageCarouselProps {
 export function ImageCarousel({ images, projectName }: ImageCarouselProps) {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
-  const [count, setCount] = React.useState(0);
 
   React.useEffect(() => {
-    if (!api) {
-      return;
-    }
+    if (!api) return;
 
-    setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap() + 1);
+    const onSelect = () => setCurrent(api.selectedScrollSnap());
+    onSelect();
+    api.on("select", onSelect);
 
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap() + 1);
-    });
+    return () => {
+      api.off("select", onSelect);
+    };
   }, [api]);
 
   return (
-    <div className="w-full">
-      <Carousel setApi={setApi} className="w-full">
+    <div>
+      <Carousel setApi={setApi} aria-label={`${projectName} screenshots`}>
         <CarouselContent>
           {images.map((image, index) => (
-            <CarouselItem key={index}>
-              <div className="relative w-full h-[200px] lg:h-[300px] rounded-xl overflow-hidden border shadow-lg bg-muted">
+            <CarouselItem key={image}>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border bg-muted">
                 <Image
                   src={image}
                   alt={`${projectName} screenshot ${index + 1}`}
                   fill
-                  className="object-fill"
-                  quality={95}
+                  className="object-contain"
+                  quality={90}
                   priority={index === 0}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 1152px) 100vw, 1104px"
                 />
               </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="-left-10 hidden md:flex" />
-        <CarouselNext className="-right-10 hidden md:flex" />
+        <CarouselPrevious className="left-3 hidden bg-background dark:bg-background md:flex" />
+        <CarouselNext className="right-3 hidden bg-background dark:bg-background md:flex" />
       </Carousel>
-      
-      {/* Pagination Dots */}
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {Array.from({ length: count }).map((_, index) => (
+
+      <div className="mt-3 flex items-center justify-center">
+        {images.map((image, index) => (
           <button
-            key={index}
+            key={image}
+            type="button"
             onClick={() => api?.scrollTo(index)}
-            className={cn(
-              "h-2 w-2 rounded-full transition-all",
-              current === index + 1
-                ? "bg-primary w-6" 
-                : "bg-muted-foreground/30" 
-            )}
-            aria-label={`Go to slide ${index + 1}`}
-          />
+            className="flex h-8 min-w-6 items-center justify-center px-1"
+            aria-label={`Go to screenshot ${index + 1}`}
+            aria-current={current === index ? "true" : undefined}
+          >
+            <span
+              className={cn(
+                "h-2 rounded-full transition-all",
+                current === index ? "w-6 bg-primary" : "w-2 bg-muted-foreground/50"
+              )}
+            />
+          </button>
         ))}
       </div>
     </div>
