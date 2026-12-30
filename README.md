@@ -1,141 +1,54 @@
-<h1 align="center">Hi, I'm Tom</h1>
+# Tomasz Nilipiuk
 
-<h3 align="center" style="font-size:23px">
-  Frontend Developer
+**Full-stack developer** · React, Next.js, TypeScript, PostgreSQL
 
-<br>
-    <a href="https://jade-moonbeam-cd3195.netlify.app/"><img src="https://img.shields.io/badge/📄_Portfolio-Live-green?style=for-the-badge" alt="Download Resume" />
-  </a> 
-</h3>
+I build and deploy web apps, including sign-in, Stripe payments and real-time chat. My background includes remote customer support at Viagogo. I hold the CompTIA Security+ certification and speak English and Polish.
 
-<h2 align="center">About Me</h2>
+[Portfolio](https://jade-moonbeam-cd3195.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/tomasz-nilipiuk-b5b88a239/) · [tnil1143@gmail.com](mailto:tnil1143@gmail.com)
 
-<h4 align="center">
-I design and build user‑first web apps end‑to‑end. On the frontend I ship polished React/Next.js interfaces; on the backend I wire up Node, MongoDB, and third‑party APIs like Stripe. Recent work spans real‑time chat, event management, and job platforms. I thrive on turning complex requirements into simple, reliable UX and iterating quickly based on feedback<h4>
+## Featured projects
+
+I built these two with an AI coding agent (Claude Code).
+
+### Nil Dental Studio
+
+<a href="https://jade-moonbeam-cd3195.netlify.app/projects/nil-dental"><img src="./public/screenshoots/nil-dental-home.webp" alt="Nil Dental Studio home page" width="520"></a>
+
+Booking site for a fictional dental clinic, in English and Polish. Patients pick a free time and pay through Stripe Checkout in test mode.
+
+- **No double bookings:** a PostgreSQL `EXCLUDE` constraint rejects overlapping appointments, even when two patients book at the same moment.
+- **Clock changes:** all conversions use the clinic's time zone, and unit tests cover both days a year when the clocks change.
+- **Payments:** the Stripe webhook and the patient's return to the site call the same function, so a visit is confirmed only once.
+
+Next.js · TypeScript · PostgreSQL · Drizzle ORM · Stripe · Tailwind CSS
+
+[Case study](https://jade-moonbeam-cd3195.netlify.app/projects/nil-dental) · [Source code](https://github.com/nil1143/nil-dental-studio)
+
+### Atelier Store
+
+<a href="https://atelier-store-red.vercel.app"><img src="./public/screenshoots/atelier-home.webp" alt="Atelier Store home page" width="520"></a>
+
+Fashion store with search, a shopping bag, Stripe Checkout in test mode, and an admin area for products, categories and orders.
+
+- **Stock goes down once per order:** one database transaction marks the order as paid and reduces stock, even if the same payment is reported twice.
+- **Current prices at checkout:** shop pages are cached for speed, but checkout reads prices and stock directly from the database.
+
+Next.js · TypeScript · PostgreSQL · Drizzle ORM · Stripe · Tailwind CSS
+
+[Live demo](https://atelier-store-red.vercel.app) · [Case study](https://jade-moonbeam-cd3195.netlify.app/projects/atelier) · [Source code](https://github.com/nil1143/atelier-store)
+
+## More projects
+
+I wrote these without AI.
+
+| Project | What it is | Stack | Links |
+| --- | --- | --- | --- |
+| **JobSearch** | Job board with paid listings, filters and saved jobs | Next.js, TypeScript, Prisma, PostgreSQL, Stripe | [Demo](https://job-search-roan.vercel.app) · [Code](https://github.com/nil1143/job-search) |
+| **Evently** | Event platform where users create events and buy tickets | Next.js, TypeScript, MongoDB, Stripe, Clerk | [Demo](https://event-mern-nine.vercel.app/) · [Code](https://github.com/nil1143/event-mern) |
+| **Streamify** | Language-exchange app with real-time chat and video calls | React, JavaScript, Express, MongoDB, Stream | [Demo](https://streamify-bmad.onrender.com) (first load can take 30 s) · [Code](https://github.com/nil1143/streamify) |
+| **nilAI** | Landing page for a fictional AI video editor | React, Vite, Tailwind CSS | [Demo](https://saas-landing-pi.vercel.app/) · [Code](https://github.com/nil1143/saas_landing_stripe) |
+| **Agency App** | Digital agency website with dark mode and a contact form | React, Vite, Tailwind CSS | [Demo](https://calm-sopapillas-ca278b.netlify.app/) · [Code](https://github.com/nil1143/agency-app) |
 
 ---
 
-<h2 align="center">Languages & Frameworks & Tools I  work with </h2>
-<br>
-<div align="center">
-<p>JavaScript, React, HTML, CSS,
-Tailwind, Typescript, API, Next.js,
-MongoDB, Postgres, Node.js &
-Express, Git
-</p>
-
-[![HTML5][HTML5]][HTML5-url]
-[![CSS3][CSS3]][CSS3-url]
-[![JS][JS]][JS-url] <br>
-[![React.js][React.js]][React-url]
-[![TypeScript][Typescript]][Nextjs-url] <br>
-[![Nextjs][Nextjs]][Nextjs-url]
-[![Tailwind][Tailwind]][Tailwind-url]
-[![Shadcn][Shadcn]][Shadcn-url]<br>
-[![Node][Node]][Node-url]
-[![Express][Express]][Express-url]
-[![MongoDB2][MongoDB2]][MongoDB2-url]<br>
-[![Django][Django]][Django-url]
-[![Bootstrap][Bootstrap]][Bootstrap-url]
-
-</div>
-
-<br>
-
-<h2 align="center">Projects</h2>
-
-<div align="center">
-
-<h3>Streamify</h3>
-<h4>Next.js 15, TypeScript, MongoDB, DaisyUI</h4>
-<a href="https://github.com/nil1143/streamify">
-<img align="center" src="./public/project-chat.png" alt="Streamify Project" width="600"/>
-</a>
-<hr>
-
-<h3>Job Search</h3>
-<h4>Next.js 15, TypeScript</h4>
-<a href="https://github.com/nil1143/job-search">
-<img align="center" src="./public/project-img-jobsearch.png" alt="Job Search Project" width="600"/>
-</a>
-<hr>
-
-<h3>Evently Booking App</h3>
-<h4>Next.js 15, TypeScript</h4>
-<a href="https://github.com/nil1143/event-mern">
-<img align="center" src="./public/project-img-event.png" alt="Evently Booking App Project" width="600"/>
-</a>
-<hr>
-
-<h3>nilAI</h3>
-<h4>React, Node.js</h4>
-<a href="https://github.com/nil1143/saas_landing_stripe">
-<img align="center" src="./public/project-img-nilai.png" alt="nilAI Project" width="600"/>
-</a>
-
-</div>
-<br>
-
-<h2 align="center">Contact </h2>
-
-<br>
-<div align="center">
-Send me an emails
-<br><br>
-
-```
-tnil1143@gmail.com
-```
-
-[![Email Badge](https://img.shields.io/badge/Gmail-Contact_Me-green?style=flat-square&logo=gmail&logoColor=orange&labelColor=3A3B3C&color=orange)](mailto:tnil1143@gmail.com)
-
-or check my profiles
-
-[![Github][Github]][Github-url] [![LinkedIn][LinkedIn]][Linkedin-url]<br><br>
-
-</div>
-
-[Mongodb]: https://img.shields.io/badge/-MongoDB-black.svg?style=for-the-badge&logo=mongodb&colorB=555
-[Mongodb-url]: https://www.mongodb.com/atlas
-[Express]: https://img.shields.io/badge/-express-white.svg?style=for-the-badge&logo=express&colorB=333
-[Express-url]: https://expressjs.com/
-[React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://reactjs.org/
-[Node]: https://img.shields.io/badge/node.js-black.svg?style=for-the-badge&logo=nodedotjs&colorB=333
-[Node-url]: https://nodejs.org/
-[Github]: https://img.shields.io/badge/github-black.svg?style=for-the-badge&logo=github&colorB=333
-[Github-url]: https://github.com/nil1143
-[LinkedIn]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[LinkedIn-url]: https://www.linkedin.com/in/tomasz-nilipiuk-b5b88a239/
-[Tailwind]: https://img.shields.io/badge/Tailwind-blue.svg?style=for-the-badge&logo=tailwind-css&colorB=EFEFFF
-[Tailwind-url]: https://tailwindcss.com/
-[HTML5]: https://img.shields.io/badge/HTML5-orange?style=for-the-badge&logo=html5&logoColor=white
-[HTML5-url]: https://www.w3schools.com/html/
-[CSS3]: https://img.shields.io/badge/CSS-blue?style=for-the-badge&logo=css3&logoColor=white
-[CSS3-url]: https://www.w3schools.com/css/
-[JS]: https://img.shields.io/badge/javascipt-gray?style=for-the-badge&logo=javascript
-[JS-url]: https://www.w3schools.com/js/
-[Bootstrap]: https://img.shields.io/badge/Bootstrap-6f42c1?style=for-the-badge&logo=bootstrap&logoColor=white
-[Bootstrap-url]: https://getbootstrap.com/
-[Django]: https://img.shields.io/badge/django-darkgreen?style=for-the-badge&logo=django
-[Django-url]: https://www.djangoproject.com/
-[Canva]: https://img.shields.io/badge/canva-white?style=for-the-badge&logo=canva
-[Canva-url]: https://www.canva.com/
-[Vite]: https://img.shields.io/badge/vite-white?style=for-the-badge&logo=vite
-[Vite-url]: https://vite.dev/
-[NPM]: https://img.shields.io/badge/NPM-gray?style=for-the-badge&logo=npm
-[NPM-url]: https://www.npmjs.com/
-[MongoDB2]: https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white
-[MongoDB2-url]: https://www.mongodb.com/atlas
-[Vite]: https://img.shields.io/badge/Vite-%234ea94b.svg?style=for-the-badge&logo=vite&logoColor=white
-[Insomnia]: https://img.shields.io/badge/insomnia-1e3a8a?style=for-the-badge&logo=insomnia&logoColor=white
-[Insomnia-url]: https://insomnia.rest/
-[Postman]: https://img.shields.io/badge/postman-orange?style=for-the-badge&logo=postman&logoColor=white
-[Postman-url]: https://www.postman.com/
-[Yarn]: https://img.shields.io/badge/yarn-117cad?style=for-the-badge&logo=yarn&logoColor=white
-[Yarn-url]: https://classic.yarnpkg.com/en/
-[Nextjs]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
-[Nextjs-url]: https://nextjs.org/
-[Typescript]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
-[Shadcn]: https://img.shields.io/badge/shadcn%2Fui-000?logo=shadcnui&logoColor=fff&style=for-the-badge
-[Shadcn-url]: https://ui.shadcn.com/
+This repository also holds the source code of [my portfolio](https://jade-moonbeam-cd3195.netlify.app/), built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. To run it locally: `pnpm install`, then `pnpm dev`.
