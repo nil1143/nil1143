@@ -1,147 +1,94 @@
 "use client";
 
-import React from "react";
-import { useSidebar } from "./ui/sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu } from "lucide-react";
 import { ModeSwitcher } from "./mode-switcher";
 import { Button } from "./ui/button";
-import { PanelLeftIcon } from "lucide-react";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { Linkedin, Github } from "lucide-react";
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
+import { navLinks, site } from "@/constants/site";
+import { cn } from "@/lib/utils";
 
 const Navbar = () => {
-  const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
 
-  // Generate breadcrumb items from pathname
-  const generateBreadcrumbs = () => {
-    // Handle Dashboard routes
-    if (pathname === "/") {
-      return [
-        { label: "Dashboard", href: "/" },
-        { label: "Home", href: "/", isLast: true },
-      ];
-    }
+  const linkProps = (href: string) => {
+    const isCurrent = pathname === href;
+    const isInSection = isCurrent || pathname.startsWith(`${href}/`);
 
-    if (pathname === "/experience") {
-      return [
-        { label: "Dashboard", href: "/" },
-        { label: "Work Experience", href: "/experience", isLast: true },
-      ];
-    }
-
-    if (pathname === "/contact") {
-      return [
-        { label: "Dashboard", href: "/" },
-        { label: "Contact", href: "/contact", isLast: true },
-      ];
-    }
-
-    // Handle Projects routes
-    if (pathname === "/projects") {
-      return [
-        { label: "Projects", href: "/projects" },
-        { label: "All Projects", href: "/projects", isLast: true },
-      ];
-    }
-
-    if (pathname.startsWith("/projects/")) {
-      const projectSlug = pathname.split("/")[2];
-      const projectName = projectSlug
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-
-      return [
-        { label: "Projects", href: "/projects" },
-        { label: "All Projects", href: "/projects" },
-        { label: projectName, href: `/projects/${projectSlug}`, isLast: true },
-      ];
-    }
-
-    // Default fallback
-    return [{ label: "Dashboard", href: "/", isLast: true }];
+    return {
+      href,
+      "aria-current": isCurrent ? ("page" as const) : undefined,
+      className: cn(
+        "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground",
+        isInSection ? "text-primary" : "text-muted-foreground"
+      ),
+    };
   };
 
-  const breadcrumbs = generateBreadcrumbs();
-
   return (
-    <nav className="p-4 flex items-center justify-between sticky top-0 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50">
-      <div className="flex items-center gap-4">
-        <Button
-          variant="outline"
-          size="icon"
-          className="hover:dark:text-white"
-          onClick={toggleSidebar}
-        >
-          <PanelLeftIcon className="h-4 w-4" />
-        </Button>
-        <ModeSwitcher />
-      </div>
-      <Breadcrumb className="mx-2 ">
-        <BreadcrumbList className="text-sm sm:text-base">
-          {breadcrumbs.map((crumb, index) => (
-            <React.Fragment key={`${crumb.href}-${index}`}>
-              <BreadcrumbItem>
-                {crumb.isLast ? (
-                  <BreadcrumbPage className="text-xs sm:text-sm">
-                    {crumb.label}
-                  </BreadcrumbPage>
-                ) : (
-                  <BreadcrumbLink asChild>
-                    <Link href={crumb.href} className="text-xs sm:text-sm">
-                      {crumb.label}
-                    </Link>
-                  </BreadcrumbLink>
-                )}
-              </BreadcrumbItem>
-              {index < breadcrumbs.length - 1 && (
-                <BreadcrumbSeparator className="text-xs sm:text-sm" />
-              )}
-            </React.Fragment>
-          ))}
-        </BreadcrumbList>
-      </Breadcrumb>
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="font-semibold">
+          {site.name}
+        </Link>
 
-      <div className="hidden sm:flex items-center gap-4">
-        <Link
-          href="https://github.com/nil1143"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm hover:text-primary transition-colors "
-        >
-          <Button
-            variant="outline"
-            size="icon"
-            className="p-0.5 hover:dark:text-white"
-          >
-            <Github />
+        <div className="flex items-center gap-2">
+          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+            {navLinks.map(({ label, href }) => (
+              <Link key={href} {...linkProps(href)}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <Button asChild variant="outline" className="hidden md:inline-flex">
+            <a href={site.cv} target="_blank" rel="noopener noreferrer">
+              CV
+            </a>
           </Button>
-        </Link>
-        <Link
-          href="https://www.linkedin.com/in/tomasz-nilipiuk-b5b88a239/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm hover:text-primary transition-colors "
-        >
-          <Button
-            variant="outline"
-            size="icon"
-            className="p-0.5 hover:dark:text-white"
-          >
-            <Linkedin />
-          </Button>
-        </Link>
+
+          <ModeSwitcher />
+
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden">
+                <Menu />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent aria-describedby={undefined}>
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav aria-label="Mobile" className="flex flex-col gap-1 px-2">
+                {navLinks.map(({ label, href }) => (
+                  <SheetClose key={href} asChild>
+                    <Link {...linkProps(href)}>{label}</Link>
+                  </SheetClose>
+                ))}
+                <SheetClose asChild>
+                  <a
+                    {...linkProps(site.cv)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    CV
+                  </a>
+                </SheetClose>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

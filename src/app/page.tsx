@@ -1,11 +1,145 @@
-import HomePage from "./home/page";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Github, Linkedin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ProjectCard } from "@/components/ProjectCard";
+import { projects } from "@/constants";
+import { site } from "@/constants/site";
+
+// The order in constants/index.ts decides what is featured.
+const featured = projects.slice(0, 2);
+const moreProjects = projects.slice(2);
 
 export default function Home() {
   return (
-    <>
-    <div className="">
-      <HomePage />
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="py-14 sm:py-20">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+          Tomasz Nilipiuk
+          <span className="mt-2 block text-primary">Full-stack developer</span>
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+          I build and deploy web apps with React, Next.js and TypeScript,
+          including sign-in, Stripe payments and real-time chat.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button asChild size="lg">
+            <Link href="/projects">
+              Projects
+              <ArrowRight />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href={site.cv} target="_blank" rel="noopener noreferrer">
+              CV
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="ghost">
+            <a href={site.github} target="_blank" rel="noopener noreferrer">
+              <Github />
+              GitHub
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="ghost">
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+              <Linkedin />
+              LinkedIn
+            </a>
+          </Button>
+        </div>
+      </section>
+
+      <section aria-labelledby="featured" className="pb-16">
+        <h2 id="featured" className="text-2xl font-semibold sm:text-3xl">
+          Featured projects
+        </h2>
+        <div className="mt-8 space-y-14">
+          {featured.map((project, index) => (
+            <article
+              key={project.slug}
+              className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10"
+            >
+              <div className="relative aspect-video overflow-hidden rounded-lg border bg-muted lg:col-span-3">
+                <Image
+                  src={project.image}
+                  alt={`${project.name} screenshot`}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 1024px) 100vw, 660px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="lg:col-span-2">
+                <h3 className="text-xl font-semibold">{project.name}</h3>
+                <p className="mt-3 text-muted-foreground">
+                  {project.description}
+                </p>
+                <p className="mt-3 text-sm">
+                  {project.technologies.map((tech) => tech.name).join(" · ")}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Button asChild>
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      aria-label={`${project.name}: view details`}
+                    >
+                      View details
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <a
+                      href={project.live_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name}: live demo`}
+                    >
+                      Live demo
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="more" className="pb-16">
+        <h2 id="more" className="text-2xl font-semibold sm:text-3xl">
+          More projects
+        </h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {moreProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="about"
+        className="grid gap-10 border-t py-16 md:grid-cols-2"
+      >
+        <div>
+          <h2 id="about" className="text-2xl font-semibold sm:text-3xl">
+            About
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            My background includes remote customer support at Viagogo. I hold the
+            CompTIA Security+ certification and speak English and Polish.
+          </p>
+          <Button asChild variant="outline" className="mt-5">
+            <Link href="/about">More about me</Link>
+          </Button>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold sm:text-3xl">Contact</h2>
+          <p className="mt-4 text-muted-foreground">
+            Have a role or a project in mind? Send me a message.
+          </p>
+          <Button asChild className="mt-5">
+            <Link href="/contact">Get in touch</Link>
+          </Button>
+        </div>
+      </section>
     </div>
-    </>
   );
 }

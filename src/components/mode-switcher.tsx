@@ -18,7 +18,6 @@ export function ModeSwitcher() {
     <Button
       variant="outline"
       size="icon"
-      className="hover:dark:text-white"
       onClick={toggleTheme}
     >
       <SunIcon className="hidden [html.dark_&]:block" />
