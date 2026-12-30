@@ -49,12 +49,6 @@ const Navbar = () => {
             ))}
           </nav>
 
-          <Button asChild variant="outline" className="hidden md:inline-flex">
-            <a href={site.cv} target="_blank" rel="noopener noreferrer">
-              CV
-            </a>
-          </Button>
-
           <ModeSwitcher />
 
           <Sheet>
@@ -74,15 +68,6 @@ const Navbar = () => {
                     <Link {...linkProps(href)}>{label}</Link>
                   </SheetClose>
                 ))}
-                <SheetClose asChild>
-                  <a
-                    {...linkProps(site.cv)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    CV
-                  </a>
-                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>
