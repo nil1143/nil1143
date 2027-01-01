@@ -136,6 +136,7 @@ export const projects: Project[] = [
       "/screenshoots/nil-dental-home-pl.webp",
     ],
     source_code_link: "https://github.com/nil1143/nil-dental-studio",
+    live_link: "https://nil-dental-studio.vercel.app",
     category: "full-stack",
     featured: true,
     aiAssisted: true,

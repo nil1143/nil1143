@@ -40,26 +40,13 @@ export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => 
       </CardHeader>
       
       <CardContent>
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech, idx) => {
-            const TechIcon = tech.icon;
-            return (
-              <div
-                key={idx}
-                className="p-2 rounded-full bg-muted border border-border/50"
-                title={tech.name}
-              >
-                <TechIcon className="w-5 h-5" style={{ color: tech.color }} aria-hidden />
-                <span className="sr-only">{tech.name}</span>
-              </div>
-            );
-          })}
-        </div>
+        <p className="text-sm">
+          {project.technologies.map((tech) => tech.name).join("\u00a0· ")}
+        </p>
       </CardContent>
       
       <CardFooter className="flex flex-wrap gap-2 mt-auto">
-        {/* Primary CTA - View Details (internal link) */}
-        <Button asChild size="sm" className="flex-1 group/btn">
+        <Button asChild size="sm" className="w-full group/btn">
           <Link
             href={`/projects/${project.slug}`}
             className="flex items-center gap-2"
@@ -70,17 +57,29 @@ export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => 
           </Link>
         </Button>
         
-        {/* Secondary CTA - demo, or the source code when there is no demo */}
+        {project.live_link && (
+          <Button asChild variant="outline" size="sm" className="flex-1">
+            <a
+              href={project.live_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name}: live demo`}
+            >
+              <ExternalLink />
+              Live demo
+            </a>
+          </Button>
+        )}
         <Button asChild variant="outline" size="sm" className="flex-1">
-          <Link
-            href={project.live_link ?? project.source_code_link}
+          <a
+            href={project.source_code_link}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${project.name}: ${project.live_link ? "live demo" : "source code"}`}
+            aria-label={`${project.name}: source code`}
           >
-            {project.live_link ? <ExternalLink /> : <Github />}
-            {project.live_link ? "Live demo" : "Source code"}
-          </Link>
+            <Github />
+            Source code
+          </a>
         </Button>
       </CardFooter>
     </Card>

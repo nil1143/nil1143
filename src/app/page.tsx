@@ -68,7 +68,7 @@ export default function Home() {
                   {project.description}
                 </p>
                 <p className="mt-3 text-sm">
-                  {project.technologies.map((tech) => tech.name).join(" · ")}
+                  {project.technologies.map((tech) => tech.name).join("\u00a0· ")}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Button asChild>
@@ -79,14 +79,26 @@ export default function Home() {
                       View details
                     </Link>
                   </Button>
+                  {project.live_link && (
+                    <Button asChild variant="outline">
+                      <a
+                        href={project.live_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.name}: live demo`}
+                      >
+                        Live demo
+                      </a>
+                    </Button>
+                  )}
                   <Button asChild variant="outline">
                     <a
-                      href={project.live_link ?? project.source_code_link}
+                      href={project.source_code_link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.name}: ${project.live_link ? "live demo" : "source code"}`}
+                      aria-label={`${project.name}: source code`}
                     >
-                      {project.live_link ? "Live demo" : "Source code"}
+                      Source code
                     </a>
                   </Button>
                 </div>

@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const FeatureList = ({ items }: { items: Feature[] }) => (
-  <ul className="mt-6 space-y-5">
+  <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
     {items.map(({ title, description }) => (
       <li key={title}>
         <h3 className="font-semibold">{title}</h3>
@@ -78,35 +78,6 @@ export const ProjectDetail = ({ project }: { project: Project }) => {
         />
       </div>
 
-      {project.decisions && (
-        <section aria-labelledby="decisions" className="mt-14">
-          <h2 id="decisions" className="text-2xl font-semibold">
-            Key decisions
-          </h2>
-          <div className="mt-2 divide-y">
-            {project.decisions.map(({ title, problem, decision, result }) => (
-              <article key={title} className="py-6">
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <dl className="mt-3 grid gap-5 md:grid-cols-3 md:gap-8">
-                  {[
-                    ["Problem", problem],
-                    ["Decision", decision],
-                    ["Result", result],
-                  ].map(([label, text]) => (
-                    <div key={label}>
-                      <dt className="text-sm font-medium text-primary">
-                        {label}
-                      </dt>
-                      <dd className="mt-1">{text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
       <div className="mt-14 grid gap-12 lg:grid-cols-3">
         <div className="space-y-12 lg:col-span-2">
           <section aria-labelledby="features">
@@ -143,6 +114,41 @@ export const ProjectDetail = ({ project }: { project: Project }) => {
           </ul>
         </section>
       </div>
+
+      {project.decisions && (
+        <section aria-labelledby="decisions" className="mt-14">
+          <h2 id="decisions" className="text-2xl font-semibold">
+            Key decisions
+          </h2>
+          <div className="mt-2 divide-y">
+            {project.decisions.map(({ title, problem, decision, result }) => (
+              <article
+                key={title}
+                className="grid gap-4 py-8 lg:grid-cols-3 lg:gap-12"
+              >
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <dl className="space-y-4 lg:col-span-2">
+                  {[
+                    ["Problem", problem],
+                    ["Decision", decision],
+                    ["Result", result],
+                  ].map(([label, text]) => (
+                    <div
+                      key={label}
+                      className="grid gap-1 sm:grid-cols-[6rem_1fr]"
+                    >
+                      <dt className="text-sm/6 font-medium text-primary">
+                        {label}
+                      </dt>
+                      <dd className="max-w-prose">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
