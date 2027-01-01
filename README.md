@@ -22,7 +22,7 @@ Booking site for a fictional dental clinic, in English and Polish. Patients pick
 
 Next.js · TypeScript · PostgreSQL · Drizzle ORM · Stripe · Tailwind CSS
 
-[Case study](https://jade-moonbeam-cd3195.netlify.app/projects/nil-dental) · [Source code](https://github.com/nil1143/nil-dental-studio)
+[Live demo](https://nil-dental-studio.vercel.app) · [Case study](https://jade-moonbeam-cd3195.netlify.app/projects/nil-dental) · [Source code](https://github.com/nil1143/nil-dental-studio)
 
 ### Atelier Store
 
