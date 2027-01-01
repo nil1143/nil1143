@@ -28,7 +28,7 @@ Next.js · TypeScript · PostgreSQL · Drizzle ORM · Stripe · Tailwind CSS
 
 <a href="https://atelier-store-red.vercel.app"><img src="./public/screenshoots/atelier-home.webp" alt="Atelier Store home page" width="520"></a>
 
-Fashion store with search, a shopping bag, Stripe Checkout in test mode, and an admin area for products, categories and orders.
+Fashion store with search, a shopping bag, Stripe Checkout in test mode, and an admin area for products, categories and orders. Based on a course project.
 
 - **Stock goes down once per order:** one database transaction marks the order as paid and reduces stock, even if the same payment is reported twice.
 - **Current prices at checkout:** shop pages are cached for speed, but checkout reads prices and stock directly from the database.

@@ -16,8 +16,9 @@ export default function Home() {
           <span className="mt-2 block text-primary">Full-stack developer</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          I build and deploy web apps with React, Next.js and TypeScript,
-          including sign-in, Stripe payments and real-time chat.
+          I build full-stack web apps with Next.js, TypeScript and PostgreSQL.
+          I wrote five projects without AI and built two with an AI coding
+          agent, whose work I plan and check.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button asChild size="lg">
@@ -119,6 +120,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="ai" className="border-t py-16">
+        <h2 id="ai" className="text-2xl font-semibold sm:text-3xl">
+          How I work with AI
+        </h2>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          The agent writes code. I make the decisions, set the limits and check
+          the result. See my workflow and a payment bug that the tests missed.
+        </p>
+        <Button asChild variant="outline" className="mt-5">
+          <Link href="/how-i-work-with-ai">See how I work</Link>
+        </Button>
+      </section>
+
       <section
         aria-labelledby="about"
         className="grid gap-10 border-t py-16 md:grid-cols-2"
@@ -127,10 +141,7 @@ export default function Home() {
           <h2 id="about" className="text-2xl font-semibold sm:text-3xl">
             About
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            My background includes remote customer support at Viagogo. I hold the
-            CompTIA Security+ certification and speak English and Polish.
-          </p>
+          <p className="mt-4 text-muted-foreground">{site.about}</p>
           <Button asChild variant="outline" className="mt-5">
             <Link href="/about">More about me</Link>
           </Button>
