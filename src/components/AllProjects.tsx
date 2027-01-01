@@ -1,4 +1,4 @@
-import { featuredProjects, otherProjects } from "@/constants";
+import { projects } from "@/constants";
 import { ProjectCard } from "@/components/ProjectCard";
 
 const AllProjects = () => {
@@ -8,19 +8,13 @@ const AllProjects = () => {
         Projects
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
-        Full-stack and frontend web apps with public source code. Each one says
-        whether I built it with an AI agent or without AI.
+        Full-stack web apps with live demos and public source code.
       </p>
 
       <h2 className="sr-only">All projects</h2>
-      <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-        {featuredProjects.map((project) => (
-          <li key={project.slug} className="lg:col-span-3">
-            <ProjectCard project={project} priority />
-          </li>
-        ))}
-        {otherProjects.map((project) => (
-          <li key={project.slug} className="lg:col-span-2">
+      <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <li key={project.slug}>
             <ProjectCard project={project} />
           </li>
         ))}

@@ -19,6 +19,8 @@ const nextConfig = {
       // Temporary: the CV is hidden until a new version is ready. Browsers may have cached /resume -> /resume.pdf.
       { source: '/resume', destination: '/about', permanent: false },
       { source: '/resume.pdf', destination: '/about', permanent: false },
+      // Older projects that are no longer on the site.
+      { source: '/projects/:slug(evently|streamify|nilai|agency-app)', destination: '/projects', permanent: false },
     ];
   },
   eslint: {

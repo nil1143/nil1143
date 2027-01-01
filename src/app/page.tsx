@@ -2,9 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ProjectCard } from "@/components/ProjectCard";
 import { AiBadge } from "@/components/AiBadge";
-import { featuredProjects, otherProjects } from "@/constants";
+import { projects } from "@/constants";
 import { site } from "@/constants/site";
 
 export default function Home() {
@@ -17,8 +16,8 @@ export default function Home() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
           I build full-stack web apps with Next.js, TypeScript and PostgreSQL.
-          I wrote five projects without AI and built two with an AI coding
-          agent, whose work I plan and check.
+          I work with an AI coding agent: I plan the work, set the limits and
+          check the result.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button asChild size="lg">
@@ -42,12 +41,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="featured" className="pb-16">
-        <h2 id="featured" className="text-2xl font-semibold sm:text-3xl">
-          Featured projects
+      <section aria-labelledby="projects" className="pb-16">
+        <h2 id="projects" className="text-2xl font-semibold sm:text-3xl">
+          Projects
         </h2>
         <div className="mt-8 space-y-14">
-          {featuredProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <article
               key={project.slug}
               className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10"
@@ -63,7 +62,7 @@ export default function Home() {
                 />
               </div>
               <div className="lg:col-span-2">
-                <AiBadge aiAssisted={project.aiAssisted} />
+                {project.aiAssisted && <AiBadge />}
                 <h3 className="mt-3 text-xl font-semibold">{project.name}</h3>
                 <p className="mt-3 text-muted-foreground">
                   {project.description}
@@ -105,17 +104,6 @@ export default function Home() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="more" className="pb-16">
-        <h2 id="more" className="text-2xl font-semibold sm:text-3xl">
-          More projects
-        </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {otherProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </section>

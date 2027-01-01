@@ -87,11 +87,11 @@ export const experiences: Experience[] = [
     title: "Independent Developer",
     company_name: "Side Projects",
     points: [
-      "Built and deployed full-stack and frontend applications, with live demos and public source code.",
-      "Deployed projects to Vercel, Netlify and Render.",
-      "Streamify App – Language-learning chat app. Features include real-time messaging, video calls, friend requests, theming and a responsive UI.",
-      "Evently App – Full-stack event platform. Implemented authentication, CRUD event management, ticket checkout and user dashboard.",
-      "Job Search Platform – Job board built with Next.js, Prisma and PostgreSQL, with OAuth sign-in, job filtering and paid listings.",
+      "Built full-stack applications with live demos and public source code.",
+      "Deployed projects to Vercel and Netlify.",
+      "Nil Dental Studio – Booking site for a fictional dental clinic in English and Polish, with Stripe payments and protection against double bookings.",
+      "Atelier Store – Fashion store with search, Stripe Checkout and an admin area for products, categories and orders.",
+      "JobSearch App – Job board built with Next.js, Prisma and PostgreSQL, with OAuth sign-in, job filters and Stripe Checkout for listings.",
     ],
   },
   {
@@ -137,8 +137,6 @@ export const projects: Project[] = [
     ],
     source_code_link: "https://github.com/nil1143/nil-dental-studio",
     live_link: "https://nil-dental-studio.vercel.app",
-    category: "full-stack",
-    featured: true,
     aiAssisted: true,
     decisions: [
       {
@@ -221,8 +219,6 @@ export const projects: Project[] = [
     ],
     source_code_link: "https://github.com/nil1143/atelier-store",
     live_link: "https://atelier-store-red.vercel.app",
-    category: "full-stack",
-    featured: true,
     aiAssisted: true,
     decisions: [
       {
@@ -279,7 +275,7 @@ export const projects: Project[] = [
     slug: "job-search",
     name: "JobSearch App",
     description:
-      "Job board built with Next.js, TypeScript, Prisma and PostgreSQL. Employers post paid listings, and job seekers search, filter and save them.",
+      "Job board built with Next.js, TypeScript, Prisma and PostgreSQL. Employers create listings and pay for them through Stripe Checkout, and job seekers filter and save them. Based on a course project.",
     technologies: [
       technologies.typescript,
       technologies.nextjs,
@@ -296,11 +292,9 @@ export const projects: Project[] = [
     ],
     source_code_link: "https://github.com/nil1143/job-search",
     live_link: "https://job-search-roan.vercel.app",
-    category: "full-stack",
-    aiAssisted: false,
     features: [
       {
-        title: "Advanced Job Search",
+        title: "Job Filters",
         description:
           "Filter jobs by type and location, with filters kept in the URL",
       },
@@ -317,7 +311,7 @@ export const projects: Project[] = [
       {
         title: "Job Management",
         description:
-          "Create, edit, and manage job postings with draft-to-active status workflow",
+          "Create, edit and delete job postings",
       },
       {
         title: "Saved Jobs",
@@ -343,278 +337,7 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    slug: "evently",
-    name: "Evently",
-    description:
-      "Full-stack event management application built with Next.js, TypeScript and MongoDB. Users create events and buy tickets through Stripe.",
-    technologies: [
-      technologies.typescript,
-      technologies.nextjs,
-      technologies.mongodb,
-      technologies.stripe,
-      technologies.tailwind,
-    ],
-    image: "/project-img-event.png",
-    images: [
-      "/screenshoots/event-home2.png",
-      "/screenshoots/event-detail.png",
-      "/screenshoots/event-mytickets.png",
-      "/screenshoots/event-signup.png",
-      "/screenshoots/event-create.png",
-      "/screenshoots/event-settings.png",
-    ],
-    source_code_link: "https://github.com/nil1143/event-mern",
-    live_link: "https://event-mern-nine.vercel.app/",
-    category: "full-stack",
-    aiAssisted: false,
-    features: [
-      {
-        title: "Clerk Authentication",
-        description:
-          "Secure user signup/sign-in, profiles, and session management",
-      },
-      {
-        title: "CRUD Event Management",
-        description:
-          "Create, read, update, delete events with metadata (date, location, description)",
-      },
-      {
-        title: "Ticket checkout",
-        description: "Secure checkout and payment handling with Stripe",
-      },
-      {
-        title: "Search & Filter",
-        description: "Filterable discovery and related-event recommendations",
-      },
-      {
-        title: "User Dashboard & Orders",
-        description:
-          "View and manage created events, tickets, and order search",
-      },
-    ],
-    highlights: [
-      {
-        title: "Next.js Server Actions",
-        description:
-          "Server-side, type-safe mutations and simplified API surface",
-      },
-      {
-        title: "TypeScript-first codebase",
-        description: "Full typing for safety and better DX",
-      },
-      {
-        title: "UploadThing for images",
-        description: "Event image uploads handled by UploadThing",
-      },
-    ],
-  },
-  {
-    slug: "streamify",
-    name: "Streamify Chat App",
-    description:
-      "Language-exchange chat app built on the MERN stack. Users find partners, send friend requests, chat in real time and start video calls.",
-    technologies: [
-      technologies.javascript,
-      technologies.react,
-      technologies.vite, // Add - mentioned in description: "React + Vite"
-      technologies.nodejs, // Add - MERN stack = Node.js backend
-      technologies.express, // Add - Express backend
-      technologies.mongodb,
-      technologies.tailwind,
-    ],
-    image: "/screenshoots/streamify-dashboard.png",
-    images: [
-      "/screenshoots/streamify-dashboard.png",
-      "/screenshoots/streamify-onboarding.png",
-      "/screenshoots/streamify-notifications.png",
-      "/screenshoots/streamify-create.png",
-      "/screenshoots/streamify-chat.png",
-      "/screenshoots/streamify-call.png",
-    ],
-    source_code_link: "https://github.com/nil1143/streamify",
-    live_link: "https://streamify-bmad.onrender.com",
-    demo_note:
-      "The demo runs on free hosting, so the first load can take about 30 seconds.",
-    category: "full-stack",
-    aiAssisted: false,
-    features: [
-      {
-        title: "Real-time Messaging",
-        description:
-          "Instant chat with language partners using Stream Chat SDK with message persistence",
-      },
-      {
-        title: "Friend Discovery System",
-        description:
-          "Browse and connect with language partners through smart friend request workflow",
-      },
-      {
-        title: "Video Calling",
-        description:
-          "Built-in video calls powered by Stream Video SDK with shareable call links",
-      },
-      {
-        title: "Profile Customization",
-        description:
-          "Complete onboarding with language preferences, location, and bio setup",
-      },
-      {
-        title: "Theme Switcher",
-        description:
-          "32 DaisyUI themes with localStorage persistence for personalized experience",
-      },
-    ],
-    highlights: [
-      {
-        title: "React Query Integration",
-        description:
-          "Efficient server state management with caching and automatic refetching for smooth UX",
-      },
-      {
-        title: "Responsive Design",
-        description:
-          "Mobile-first approach with Tailwind CSS and conditional sidebar rendering for all screen sizes",
-      },
-      {
-        title: "Authentication Flow",
-        description:
-          "Secure JWT-based auth with HTTP-only cookies and protected routes using custom hooks",
-      },
-    ],
-  },
-  {
-    slug: "nilai",
-    name: "nilAI",
-    description:
-      "Single-page application showcasing a fictional AI video editing platform. Includes interactive pricing, smooth scroll navigation and a custom Tailwind design system.",
-    technologies: [
-      technologies.react,
-      technologies.tailwind,
-      technologies.vite,
-    ],
-    image: "/project-img-nilai2.png",
-    images: [
-      "/screenshoots/nilai1.png",
-      "/screenshoots/nilai2.png",
-      "/screenshoots/nilai3.png",
-      "/screenshoots/nilai4.png",
-      "/screenshoots/nilai5.png",
-      "/screenshoots/nilai6.png",
-    ],
-    source_code_link: "https://github.com/nil1143/saas_landing_stripe",
-    live_link: "https://saas-landing-pi.vercel.app/",
-    category: "frontend",
-    aiAssisted: false,
-
-    // FEATURES: What the project has (user-facing)
-    features: [
-      {
-        title: "Component Architecture",
-        description:
-          "Reusable button, accordion, and testimonial components with props-based customization",
-      },
-      {
-        title: "Interactive Pricing",
-        description:
-          "Monthly/annual toggle with animated price transitions using react-countup",
-      },
-      {
-        title: "Smooth Navigation",
-        description:
-          "React-scroll integration with active link highlighting and offset-adjusted positioning",
-      },
-      {
-        title: "Custom Design System",
-        description:
-          "Cohesive color palette, custom shadows, and typography scale for consistent branding",
-      },
-    ],
-
-    // HIGHLIGHTS: How you built it (technical achievements)
-    highlights: [
-      {
-        title: "Tailwind CSS Mastery",
-        description:
-          "Extended framework with 9 custom gradients, shadow utilities, and pseudo-element patterns via index.css",
-      },
-      {
-        title: "React State Optimization",
-        description:
-          "Implemented CountUp with preserveValue prop to prevent counter resets during parent re-renders",
-      },
-    ],
-  },
-  {
-    slug: "agency-app",
-    name: "Agency App",
-    description:
-      "Modern digital agency website built with React + Vite. Showcases services, portfolio, team members, and a contact form with Web3Forms. Includes scroll animations, a dark mode and a responsive layout.",
-    technologies: [
-      technologies.react,
-      technologies.vite,
-      technologies.tailwind,
-      technologies.javascript,
-    ],
-    image: "/screenshoots/agency4.png",
-    images: [
-      "/screenshoots/agency4.png",
-      "/screenshoots/agency5.png",
-      "/screenshoots/agency6.png",
-    ],
-    source_code_link: "https://github.com/nil1143/agency-app",
-    live_link: "https://calm-sopapillas-ca278b.netlify.app/",
-    category: "frontend",
-    aiAssisted: false,
-    features: [
-      {
-        title: "Theme Toggle System",
-        description:
-          "Light/dark mode with localStorage persistence and OS preference detection for consistent theming across sessions.",
-      },
-      {
-        title: "Custom Animated Cursor",
-        description:
-          "Dual-element cursor (dot + ring) with requestAnimationFrame for smooth, low‑overhead tracking and interactive states.",
-      },
-      {
-        title: "Interactive Services & Portfolio",
-        description:
-          "Mouse-tracking gradients and hover scale transitions for service cards and portfolio items to increase engagement.",
-      },
-      {
-        title: "Contact Form with Web3Forms",
-        description:
-          "Client-side form submissions via Web3Forms with real-time toast feedback and robust error handling—no backend required.",
-      },
-      {
-        title: "Scroll-Based Animations & Responsive Nav",
-        description:
-          "Motion-powered entrance animations with viewport detection and a sticky, mobile-friendly navbar for smooth navigation.",
-      },
-    ],
-    highlights: [
-      {
-        title: "Theme Persistence & System Preference",
-        description:
-          "Unified theme management using localStorage and prefers-color-scheme detection with dynamic class toggling for Tailwind dark mode.",
-      },
-      {
-        title: "Interactive Gradient Implementation",
-        description:
-          "Mouse-relative gradient overlay using getBoundingClientRect(), blur filters and mix-blend-lighten for a polished, performant effect.",
-      },
-      {
-        title: "Serverless Form Integration",
-        description:
-          "Seamless Web3Forms integration with toast notifications for success/error states, avoiding the need for a custom backend.",
-      },
-    ],
-  },
 ];
-
-export const featuredProjects = projects.filter((project) => project.featured);
-export const otherProjects = projects.filter((project) => !project.featured);
 
 export const getProjectBySlug = (slug: string) => {
   return projects.find((project) => project.slug === slug);
