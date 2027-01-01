@@ -203,7 +203,7 @@ export const projects: Project[] = [
     slug: "atelier",
     name: "Atelier Store",
     description:
-      "Fashion storefront with search, a shopping bag, Stripe Checkout in test mode, and an admin area for products, categories and orders.",
+      "Fashion storefront with search, a shopping bag, Stripe Checkout in test mode, and an admin area for products, categories and orders. Based on a course project.",
     technologies: [
       technologies.typescript,
       technologies.nextjs,

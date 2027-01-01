@@ -1,4 +1,5 @@
 import { experiences, skills } from "@/constants";
+import { site } from "@/constants/site";
 
 const certifications = [
   "CompTIA Security+",
@@ -19,6 +20,9 @@ export default function AboutPage() {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         About
       </h1>
+      <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+        {site.about}
+      </p>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-3">
         <section aria-labelledby="experience" className="lg:col-span-2">
