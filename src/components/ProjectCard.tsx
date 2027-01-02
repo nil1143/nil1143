@@ -6,12 +6,7 @@ import { Button } from "@/components/ui/button";
 import { AiBadge } from "@/components/AiBadge";
 import { ExternalLink, ArrowRight, Github } from "lucide-react";
 
-interface ProjectCardProps {
-  project: Project;
-  priority?: boolean;
-}
-
-export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => {
+export const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group flex flex-col h-full border-border/50">
       {/* Mouse-only shortcut: the "View details" button below is the accessible link */}
@@ -22,15 +17,15 @@ export const ProjectCard = ({ project, priority = false }: ProjectCardProps) => 
             alt=""
             fill
             quality={95} // Higher quality for screenshots
-            priority={priority}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
           />
         </div>
       </Link>
       
       <CardHeader className="flex-grow content-start">
-        <AiBadge aiAssisted={project.aiAssisted} />
+        {project.aiAssisted && <AiBadge />}
         <CardTitle className="mt-2">
           <h3>{project.name}</h3>
         </CardTitle>

@@ -2,7 +2,7 @@
 
 **Full-stack developer** · React, Next.js, TypeScript, PostgreSQL
 
-I build and deploy web apps, including sign-in, Stripe payments and real-time chat. My background includes remote customer support at Viagogo. I hold the CompTIA Security+ certification and speak English and Polish.
+I build and deploy web apps, including sign-in and Stripe payments. My background includes remote customer support at Viagogo. I hold the CompTIA Security+ certification and speak English and Polish.
 
 [Portfolio](https://jade-moonbeam-cd3195.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/tomasz-nilipiuk-b5b88a239/) · [tnil1143@gmail.com](mailto:tnil1143@gmail.com)
 
@@ -37,17 +37,15 @@ Next.js · TypeScript · PostgreSQL · Drizzle ORM · Stripe · Tailwind CSS
 
 [Live demo](https://atelier-store-red.vercel.app) · [Case study](https://jade-moonbeam-cd3195.netlify.app/projects/atelier) · [Source code](https://github.com/nil1143/atelier-store)
 
-## More projects
+## Earlier project
 
-I wrote these without AI.
+### JobSearch
 
-| Project | What it is | Stack | Links |
-| --- | --- | --- | --- |
-| **JobSearch** | Job board with paid listings, filters and saved jobs | Next.js, TypeScript, Prisma, PostgreSQL, Stripe | [Demo](https://job-search-roan.vercel.app) · [Code](https://github.com/nil1143/job-search) |
-| **Evently** | Event platform where users create events and buy tickets | Next.js, TypeScript, MongoDB, Stripe, Clerk | [Demo](https://event-mern-nine.vercel.app/) · [Code](https://github.com/nil1143/event-mern) |
-| **Streamify** | Language-exchange app with real-time chat and video calls | React, JavaScript, Express, MongoDB, Stream | [Demo](https://streamify-bmad.onrender.com) (first load can take 30 s) · [Code](https://github.com/nil1143/streamify) |
-| **nilAI** | Landing page for a fictional AI video editor | React, Vite, Tailwind CSS | [Demo](https://saas-landing-pi.vercel.app/) · [Code](https://github.com/nil1143/saas_landing_stripe) |
-| **Agency App** | Digital agency website with dark mode and a contact form | React, Vite, Tailwind CSS | [Demo](https://calm-sopapillas-ca278b.netlify.app/) · [Code](https://github.com/nil1143/agency-app) |
+Job board where employers create listings and pay for them through Stripe Checkout, and job seekers filter and save them. Based on a course project.
+
+Next.js · TypeScript · PostgreSQL · Prisma · Stripe · Tailwind CSS
+
+[Live demo](https://job-search-roan.vercel.app) · [Case study](https://jade-moonbeam-cd3195.netlify.app/projects/job-search) · [Source code](https://github.com/nil1143/job-search)
 
 ---
 

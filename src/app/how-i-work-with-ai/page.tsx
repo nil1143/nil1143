@@ -3,24 +3,24 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const title = "How I work with AI – Tomasz Nilipiuk";
+const description =
+  "How Tomasz Nilipiuk plans, limits and checks the work of an AI coding agent, with one real bug found in review.";
+
 export const metadata: Metadata = {
-  title: "How I work with AI – Tomasz Nilipiuk",
-  description:
-    "How Tomasz Nilipiuk plans, limits and checks the work of an AI coding agent, with one real bug found in review.",
+  title,
+  description,
+  // Next.js replaces the whole openGraph object from layout.tsx, so the shared fields are repeated here.
+  openGraph: {
+    title,
+    description,
+    siteName: "Tomasz Nilipiuk",
+    locale: "en_IE",
+    type: "website",
+  },
 };
 
 const atelierFiles = "https://github.com/nil1143/atelier-store/blob/main";
-
-const origins = [
-  {
-    label: "Built with an AI agent",
-    text: "Nil Dental Studio, Atelier Store and the current version of this site. Claude Code wrote the code.",
-  },
-  {
-    label: "Written without AI",
-    text: "JobSearch, Evently, Streamify, nilAI and Agency App.",
-  },
-];
 
 const steps = [
   {
@@ -60,7 +60,7 @@ const limits = [
   {
     title: "Ask",
     how: "A written rule in CLAUDE.md. The agent can still miss it, so I rely on this only when one mistake does no lasting harm.",
-    example: "how to write commit messages, where to put temporary scripts",
+    example: "where to put temporary scripts",
   },
   {
     title: "Approve",
@@ -69,9 +69,9 @@ const limits = [
   },
   {
     title: "Block",
-    how: "The settings refuse it, whatever the prompt says.",
+    how: "The settings refuse it, so it does not depend on the agent following a rule.",
     example:
-      "reading .env files. The review agent also has no editing tools, only reading and searching.",
+      "opening .env files with its file tools. The review agent also has no editing tools, only reading and searching.",
   },
 ];
 
@@ -119,14 +119,10 @@ export default function HowIWorkWithAiPage() {
         <h2 id="origins" className="text-2xl font-semibold">
           What I built, and how
         </h2>
-        <dl className="mt-6 grid gap-6 md:grid-cols-2 md:gap-12">
-          {origins.map(({ label, text }) => (
-            <div key={label}>
-              <dt className="font-semibold">{label}</dt>
-              <dd className="mt-1 text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="mt-4 max-w-prose">
+          Claude Code wrote the code of Nil Dental Studio, Atelier Store and the
+          current version of this site.
+        </p>
       </section>
 
       <section aria-labelledby="workflow" className="mt-14">
@@ -190,7 +186,8 @@ await refundPayment(row.id, paymentIntentId);`}
               <p className="mt-3">
                 Once the visit is marked for a refund, the code can never
                 confirm it. If something fails after that, a retry only repeats
-                the refund, and Stripe recognises the repeat and pays out once.
+                the refund, and Stripe recognises the repeat and refunds only
+                once.
               </p>
             </div>
             <div>

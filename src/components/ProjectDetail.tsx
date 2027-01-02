@@ -3,7 +3,6 @@ import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import type { Feature, Project } from "@/types/project";
 import { AiBadge } from "@/components/AiBadge";
 import { ImageCarousel } from "@/components/ImageCarousel";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const FeatureList = ({ items }: { items: Feature[] }) => (
@@ -28,12 +27,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => {
       </Button>
 
       <header className="mt-6">
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary" className="capitalize">
-            {project.category}
-          </Badge>
-          <AiBadge aiAssisted={project.aiAssisted} />
-        </div>
+        {project.aiAssisted && <AiBadge />}
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
           {project.name}
         </h1>
@@ -64,11 +58,6 @@ export const ProjectDetail = ({ project }: { project: Project }) => {
             </a>
           </Button>
         </div>
-        {project.demo_note && (
-          <p className="mt-3 text-sm text-muted-foreground">
-            {project.demo_note}
-          </p>
-        )}
       </header>
 
       <div className="mt-10">

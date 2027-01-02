@@ -27,10 +27,7 @@ export interface Project {
   images?: string[];
   source_code_link: string;
   live_link?: string;
-  demo_note?: string;
-  category: "full-stack" | "frontend";
-  featured?: boolean;
-  aiAssisted: boolean;
+  aiAssisted?: boolean;
   decisions?: Decision[];
   features: Feature[];
   highlights?: Feature[];
