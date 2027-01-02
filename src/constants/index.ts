@@ -100,8 +100,7 @@ export const experiences: Experience[] = [
     points: [
       "Assisted customers with event and ticket management via phone and email, resolving inquiries efficiently.",
       "Handled troubleshooting, refunds, and escalations following company procedures to achieve timely resolutions.",
-      "Collaborated with cross‑functional teams using Slack and Microsoft Teams to share ticket updates and coordinate actions.",
-      "Documented recurring issues and provided actionable feedback to product and engineering teams.",
+      "Worked remotely with the team over Slack and Microsoft Teams.",
       "Maintained accurate case records and prioritised escalations to improve customer satisfaction.",
     ],
   },

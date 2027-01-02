@@ -10,7 +10,7 @@ export const navLinks = [
 export const site = {
   name: "Tomasz Nilipiuk",
   about:
-    "I'm looking for a junior full-stack role where AI tools are part of the daily work. Before this I did remote customer support at Viagogo, where I reported recurring issues to the product and engineering teams. I hold the CompTIA Security+ certification and speak English and Polish.",
+    "I'm looking for a junior full-stack role where AI tools are part of the daily work. Before this I did remote customer support at Viagogo. I hold the CompTIA Security+ certification and speak English and Polish.",
   email: "tnil1143@gmail.com",
   github: "https://github.com/nil1143",
   linkedin: "https://www.linkedin.com/in/tomasz-nilipiuk-b5b88a239/",
